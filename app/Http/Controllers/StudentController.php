@@ -15,19 +15,16 @@ class StudentController extends Controller
         
          return view('student.editStudent',compact('student'));
     }
-
     public function viewStudent(Student $student){
             // dd($student); 
 
             return view('student.viewStudent',compact('student'));
     }
-
     public function create()
     {
 
         return view('student.create');
     }
-
 
     public function show(){
 
@@ -87,14 +84,9 @@ class StudentController extends Controller
     public function updateStudent(StudentFormRequest $request,Student $student){
 
             $updateData =  $request->validated();
-
             // dd('ok');
-           
             $student->update($updateData);
-
             return  redirect()->route('student.show')->with('success', 'Student Record Updated succuesfully');
-
-
     }
 
     public function destroy(Student $student){

@@ -24,15 +24,12 @@ class StudentFormRequest extends FormRequest
     public function rules(): array
     {   
         $retreivedId =  $this->route('student');
-
         Log::info($retreivedId);
-
         return [
             'name'=> 'required|min:2|max:50|string|regex:/^[a-zA-Z\s\-]+$/',
             // 'phone'=>'required|string|digits:11',
             'phone'=>['required','string','digits:11',
             Rule::unique('studentNew','phone')->ignore($retreivedId)->whereNull('deleted_at'),
-
             ],
             // 'email'=>'required|email|unique:studentNew,email'
             'email'=> [
@@ -42,8 +39,6 @@ class StudentFormRequest extends FormRequest
             ],
         ];
     }
-
-
     public function messages(): array
     {
         return [
